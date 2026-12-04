@@ -1,0 +1,36 @@
+name: IaC CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - name: Terraform fmt check
+        run: terraform fmt -check -recursive terraform/
+      - name: Validate Proxmox module
+        working-directory: terraform/proxmox-vm
+        run: |
+          terraform init -backend=false
+          terraform validate
+      - name: Validate Azure module
+        working-directory: terraform/azure-network-vm
+        run: |
+          terraform init -backend=false
+          terraform validate
+
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck scripts/*.sh

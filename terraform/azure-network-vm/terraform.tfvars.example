@@ -1,0 +1,4 @@
+prefix            = "homelab"
+location          = "westeurope"
+admin_source_cidr = "203.0.113.10/32"
+ssh_public_key    = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleReplaceWithYourRealPublicKey devops@lab"

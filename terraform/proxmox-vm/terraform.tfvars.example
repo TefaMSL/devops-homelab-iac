@@ -1,0 +1,26 @@
+proxmox_endpoint     = "https://192.0.2.5:8006/"
+proxmox_api_token_id = "terraform@pve!iac"
+proxmox_insecure     = true
+proxmox_node         = "pve-node-01"
+template_vm_id       = 9000
+gateway_ip           = "192.0.2.1"
+ssh_public_key       = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleReplaceWithYourRealPublicKey devops@lab"
+
+vms = {
+  "lab-docker-01" = {
+    role      = "docker-host"
+    cores     = 4
+    memory_mb = 4096
+    disk_gb   = 60
+    ipv4_cidr = "192.0.2.21/24"
+    vlan_id   = 20
+  }
+  "lab-siem-01" = {
+    role      = "wazuh-siem"
+    cores     = 4
+    memory_mb = 8192
+    disk_gb   = 100
+    ipv4_cidr = "192.0.2.22/24"
+    vlan_id   = 30
+  }
+}

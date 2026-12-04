@@ -1,0 +1,39 @@
+---
+- name: Enforce Cisco IOS security & logging baseline
+  hosts: cisco_switches
+  gather_facts: false
+  vars:
+    syslog_server: "192.0.2.50"
+    ntp_servers:
+      - "192.0.2.1"
+      - "198.51.100.123"
+    domain_name: "lab.example.com"
+  tasks:
+    - name: Configure SSHv2 and disable legacy HTTP server
+      cisco.ios.ios_config:
+        lines:
+          - ip domain name {{ domain_name }}
+          - ip ssh version 2
+          - ip ssh time-out 60
+          - ip ssh authentication-retries 3
+          - no ip http server
+          - no ip http secure-server
+          - service password-encryption
+          - service timestamps log datetime msec localtime show-timezone
+
+    - name: Configure centralized Syslog forwarding
+      cisco.ios.ios_config:
+        lines:
+          - logging host {{ syslog_server }}
+          - logging trap informational
+          - logging buffered 64000 informational
+
+    - name: Configure NTP servers
+      cisco.ios.ios_config:
+        lines:
+          - "ntp server {{ item }}"
+      loop: "{{ ntp_servers }}"
+
+    - name: Save running configuration when modified
+      cisco.ios.ios_config:
+        save_when: modified

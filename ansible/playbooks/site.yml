@@ -1,0 +1,12 @@
+---
+- name: Bootstrap and harden Linux homelab servers
+  hosts: linux_servers
+  become: true
+  roles:
+    - common_hardening
+
+- name: Configure Docker hosts
+  hosts: docker_hosts
+  become: true
+  roles:
+    - docker_host
