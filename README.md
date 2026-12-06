@@ -25,8 +25,9 @@ flowchart LR
 ```text
 devops-homelab-iac/
 ├── terraform/
-│   ├── proxmox-vm/          # Reusable Proxmox VE cloud-init VM module + lab environment
-│   └── azure-network-vm/    # Azure Resource Group, VNet, Subnet, NSG & Linux VM module
+│   ├── proxmox-vm/              # Reusable Proxmox VE cloud-init VM module + lab environment
+│   ├── azure-network-vm/        # Azure Resource Group, VNet, Subnet, NSG & Linux VM module
+│   └── cloudflare-zero-trust/   # Cloudflare Zero Trust Tunnel, DNS CNAMEs & Access Policies
 ├── ansible/
 │   ├── ansible.cfg
 │   ├── inventory/hosts.ini  # Sanitized lab inventory

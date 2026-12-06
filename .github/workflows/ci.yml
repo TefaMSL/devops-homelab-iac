@@ -28,6 +28,11 @@ jobs:
         run: |
           terraform init -backend=false
           terraform validate
+      - name: Validate Cloudflare Zero Trust module
+        working-directory: terraform/cloudflare-zero-trust
+        run: |
+          terraform init -backend=false
+          terraform validate
 
   shellcheck:
     runs-on: ubuntu-latest

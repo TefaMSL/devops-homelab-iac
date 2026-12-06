@@ -1,0 +1,16 @@
+cloudflare_account_id = "00000000000000000000000000000000"
+cloudflare_zone_id    = "11111111111111111111111111111111"
+domain                = "lab.example.com"
+tunnel_name           = "homelab-zero-trust"
+allowed_admin_emails  = ["admin@example.com"]
+
+exposed_services = {
+  grafana = {
+    origin_url          = "http://192.0.2.21:3000"
+    require_access_auth = true
+  }
+  siem = {
+    origin_url          = "https://192.0.2.22:443"
+    require_access_auth = true
+  }
+}
